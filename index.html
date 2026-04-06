@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Travels </title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #00c6ff, #0072ff);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% }
+    50% { background-position: 100% }
+    100% { background-position: 0% }
+}
+
+.container {
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0072ff;
+    transform: scale(1.05);
+}
+
+.features {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.loader {
+    display: none;
+    margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚗 UK Travels</h1>
+    <p class="subtitle">Track distance • Predict cost • Smart journey</p>
+
+    <form onsubmit="startApp(event)">
+        <input type="text" id="name" placeholder="Enter your Name" required>
+        <input type="tel" id="mobile" placeholder="Enter Mobile Number" required>
+
+        <button type="submit">Start Journey</button>
+    </form>
+
+    <div class="loader" id="loader">⏳ Loading...</div>
+
+    <div class="features">
+        🔥 AI Route Suggestion | 📍 Live Tracking | ⛽ Fuel Cost Estimator
+    </div>
+
+</div>
+
+<script>
+function startApp(event){
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+
+    // Save data locally
+    localStorage.setItem("user_name", name);
+    localStorage.setItem("user_mobile", mobile);
+
+    document.getElementById("loader").style.display = "block";
+
+    // Fake loading animation
+    setTimeout(() => {
+        window.location.href = "dashboard.html"; // your old page
+    }, 1500);
+}
+</script>
+
+</body>
+</html>

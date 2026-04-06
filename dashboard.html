@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GET YOUR VEHICLES</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: #0f172a;
+    color: white;
+}
+
+.header {
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+}
+
+.container {
+    padding: 15px;
+}
+
+/* VEHICLES */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 15px;
+}
+
+.card {
+    background: #1e2f3b;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.card.selected {
+    border: 2px solid #00c6ff;
+}
+
+.card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.card-body {
+    text-align: center;
+    padding: 10px;
+}
+
+.price {
+    color: #38bdf8;
+}
+
+/* SECTION */
+.section {
+    margin-top: 20px;
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+input {
+    padding: 10px;
+    width: 90%;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    background: #00aeff;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 10px;
+    color: #22c55e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🚗 CHOOSE YOUR VEHICLES </div>
+<div class="header">Contact No=8762649970</div>
+
+<div class="container">
+
+    <!-- VEHICLE -->
+    <div class="grid">
+       <div class="card" onclick="selectVehicle(this,10)">
+    <img src="images/bike.jpg.jpeg">
+    <div class="card-body">Bike ₹10/km</div>
+</div>
+
+
+        <div class="card" onclick="selectVehicle(this,18)">
+            <img src="images/auto.jpg.jpeg">
+            <div class="card-body">auto ₹10/km</div>
+        </div>
+
+        <div class="card" onclick="selectVehicle(this,25)">
+            <img src="images/xuv.jpg.jpeg">
+            <div class="card-body">SUV ₹25/km</div>
+        </div>
+
+        <div class="card" onclick="selectVehicle(this,12)">
+            <img src="images/goods.jpg.jpeg">
+            <div class="card-body">traveller ₹12/km</div>
+        </div>
+    </div>
+
+    <!-- LOCATION -->
+    <div class="section">
+        <h3>📍 Live Location</h3>
+        <button onclick="getLocation()">Get Current Location</button>
+        <p id="location"></p>
+    </div>
+
+    <!-- DISTANCE -->
+    <div class="section">
+        <h3>📏 Distance</h3>
+        <input type="number" id="km" placeholder="Enter Distance (KM)">
+        <button onclick="calculate()">Calculate</button>
+
+        <div class="result" id="result"></div>
+        <button onclick="goPayment()">Proceed to Payment</button>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="section">
+        <h3>📊 Trip Summary</h3>
+        <div id="summary"></div>
+    </div>
+
+</div>
+
+<script>
+let price = 0;
+
+function selectVehicle(card, p){
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    price = p;
+}
+
+function getLocation(){
+    navigator.geolocation.getCurrentPosition(pos=>{
+        let lat = pos.coords.latitude;
+        let lon = pos.coords.longitude;
+        document.getElementById("location").innerText =
+            "Lat: " + lat + " , Lon: " + lon;
+    });
+}
+
+function calculate(){
+    let km = document.getElementById("km").value;
+
+    if(price === 0){
+        alert("Select vehicle first!");
+        return;
+    }
+
+    let cost = km * price;
+
+    // SAVE COST (IMPORTANT 🔥)
+    localStorage.setItem("trip_cost", cost);
+
+    document.getElementById("result").innerText =
+        "Cost: ₹" + cost;
+}
+
+    // SAVE TRIP
+    let trip = {
+        km: km,
+        cost: cost,
+        date: new Date().toLocaleString()
+    };
+
+    let trips = JSON.parse(localStorage.getItem("trips")) || [];
+    trips.push(trip);
+    localStorage.setItem("trips", JSON.stringify(trips));
+
+    showSummary();
+
+
+function showSummary(){
+    let trips = JSON.parse(localStorage.getItem("trips")) || [];
+    let html = "";
+
+    trips.forEach(t => {
+        html += `<p>🚗 ${t.km} km → ₹${t.cost} (${t.date})</p>`;
+    });
+
+    document.getElementById("summary").innerHTML = html;
+}
+function goPayment(){
+    window.location.href = "payment.html";
+}
+
+// Load previous data
+showSummary();
+</script>
+
+</body>
+</html>
